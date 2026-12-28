@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoidCamV3 — câmera com memória de filme</title>
+<meta name="description" content="Câmera para Android com mais de 70 looks inspirados em filmes clássicos, RAW DNG, controles manuais e vídeo 4K com Log.">
+<meta property="og:title" content="NoidCamV3">
+<meta property="og:description" content="Fotografe como quem carrega um rolo de filme. Looks clássicos, RAW e vídeo 4K para Android.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b0c; --ink2: #141416; --line: #26262a; --muted: #8b8b90;
+    --paper: #ecE8df; --paper-ink: #1a1916; --gold: #ffc83d;
+    --apk: "https://github.com/drsdionatas/NoidCamV3-vitrine/releases/latest/download/NoidCamV3.apk";
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ink); color: #e9e7e2; font-family: "Archivo", system-ui, sans-serif; font-stretch: 100%;
+         font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,11,12,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-stretch: 75%; font-weight: 700; font-size: 19px; letter-spacing: .02em; }
+  .logo img { width: 30px; height: 30px; border-radius: 7px; }
+  .logo b { color: var(--gold); font-weight: 700; }
+  nav ul { list-style: none; display: flex; gap: 24px; margin-left: auto; }
+  nav ul a { text-decoration: none; font-size: 14px; color: #bdbcb8; }
+  nav ul a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-stretch: 85%; font-weight: 600;
+         font-size: 15px; letter-spacing: .02em; padding: 12px 20px; border-radius: 4px; border: 1px solid transparent; transition: .15s; }
+  .btn.solid { background: var(--gold); color: #111; }
+  .btn.solid:hover { background: #ffd462; }
+  .btn.ghost { border-color: #3a3a3f; color: #e9e7e2; }
+  .btn.ghost:hover { border-color: #77777d; }
+  .btn small { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 12px; opacity: .7; }
+
+  /* hero */
+  .hero { padding: 84px 0 96px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(46px, 6.4vw, 86px); line-height: .98; margin: 18px 0 26px; }
+  .hero h1 em { color: var(--gold); }
+  .hero p.lead { font-size: 19px; color: #c4c2bd; max-width: 520px; }
+  .hero .ctas { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .hero .meta { margin-top: 22px; }
+  .stage { position: relative; height: 620px; }
+  .stage .print { position: absolute; width: 330px; left: -10px; top: 70px; transform: rotate(-6deg);
+                  box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .stage .print.b { width: 250px; left: 30px; top: 360px; transform: rotate(4deg); }
+  .stage .phone { position: absolute; right: 0; top: 0; width: 300px; filter: drop-shadow(0 30px 50px rgba(0,0,0,.6)); }
+
+  /* sections */
+  section { padding: 104px 0; }
+  .head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 56px; }
+  .head h2 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.02; }
+  .head p { margin-top: 16px; color: #b7b5b0; max-width: 620px; }
+
+  /* telas */
+  .screens { background: #000; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; }
+  .phones figure img { width: 100%; max-width: 330px; margin: 0 auto; }
+  .phones figcaption { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; grid-template-columns: 40px 1fr; }
+  .phones figcaption .n { font-family: "JetBrains Mono", monospace; color: var(--gold); font-size: 13px; }
+  .phones figcaption b { font-stretch: 85%; font-weight: 600; display: block; }
+  .phones figcaption span { color: var(--muted); font-size: 15px; }
+
+  /* looks (papel) */
+  .paper { background: var(--paper); color: var(--paper-ink); }
+  .paper .label { color: #6f6b62; }
+  .paper .head p { color: #4b4840; }
+  .catalog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1.5px solid var(--paper-ink); }
+  .cat { padding: 22px 26px 30px 0; border-bottom: 1px solid #cfc9bc; }
+  .cat:not(:nth-child(3n+1)) { padding-left: 26px; border-left: 1px solid #cfc9bc; }
+  .cat h3 { font-stretch: 75%; font-weight: 700; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; }
+  .cat h3 span { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 12px; color: #7a766c; }
+  .cat p { margin-top: 10px; font-size: 15.5px; line-height: 1.75; color: #34322c; }
+  .fineprint { margin-top: 26px; font-size: 13px; color: #6f6b62; }
+
+  /* vídeo */
+  .video .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .video .phone { width: 100%; max-width: 330px; }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .feat div { padding: 20px 20px 22px 0; border-bottom: 1px solid var(--line); }
+  .feat div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .feat b { display: block; font-stretch: 85%; font-weight: 600; font-size: 18px; margin-bottom: 4px; }
+  .feat span { color: #a8a6a1; font-size: 15px; }
+
+  /* ficha */
+  .spec { width: 100%; border-collapse: collapse; }
+  .spec td { padding: 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .spec td:first-child { width: 260px; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 18px; }
+  .spec tr:first-child td { border-top: 1px solid #3a3a3f; }
+
+  /* baixar */
+  .dl { background: var(--ink2); border-top: 1px solid var(--line); }
+  .dl .box { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .dl h2 { font-size: clamp(40px, 5vw, 66px); line-height: 1; }
+  .steps { counter-reset: s; list-style: none; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; padding: 18px 0; border-bottom: 1px solid var(--line); color: #c9c7c2; }
+  .steps li::before { content: "0" counter(s); font-family: "JetBrains Mono", monospace; color: var(--gold); font-size: 14px; padding-top: 2px; }
+  .steps b { color: #fff; font-weight: 600; }
+  .note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    nav .btn { margin-left: auto; }
+    .hero { padding: 48px 0 64px; }
+    .hero .wrap, .video .wrap, .dl .box { grid-template-columns: 1fr; }
+    .stage { height: 520px; max-width: 420px; }
+    .stage .print { width: 250px; }
+    .stage .print.b { width: 190px; top: 300px; }
+    .stage .phone { width: 240px; }
+    .head { grid-template-columns: 1fr; gap: 10px; }
+    .phones { grid-template-columns: 1fr; gap: 56px; }
+    .catalog { grid-template-columns: 1fr; }
+    .cat:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+    .feat { grid-template-columns: 1fr; }
+    .feat div:nth-child(even) { padding-left: 0; border-left: 0; }
+    .spec td:first-child { width: 130px; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/icon.png" alt=""><span>Noid<b>Cam</b>V3</span></a>
+    <ul>
+      <li><a href="#telas">Telas</a></li>
+      <li><a href="#looks">Looks</a></li>
+      <li><a href="#video">Vídeo</a></li>
+      <li><a href="#ficha">Ficha técnica</a></li>
+    </ul>
+    <a class="btn solid" href="https://github.com/drsdionatas/NoidCamV3-vitrine/releases/latest/download/NoidCamV3.apk">Baixar APK</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label">Câmera para Android · versão 3</div>
+      <h1 class="serif">Fotografe como quem carrega <em>um rolo de filme.</em></h1>
+      <p class="lead">Mais de setenta looks inspirados em filmes clássicos, aplicados ao vivo no visor. RAW de verdade, controle manual e vídeo em 4K com Log, num app que fica fora do seu caminho.</p>
+      <div class="ctas">
+        <a class="btn solid" href="https://github.com/drsdionatas/NoidCamV3-vitrine/releases/latest/download/NoidCamV3.apk">Baixar NoidCamV3.apk <small>~5 MB</small></a>
+        <a class="btn ghost" href="#ficha">Ficha técnica</a>
+      </div>
+      <p class="meta label" style="margin-top:22px">Grátis · Android 11 ou superior · feito no Galaxy S23 Ultra</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="print" src="assets/print-lightning.jpg" alt="">
+      <img class="print b" src="assets/print-wheel.jpg" alt="">
+      <img class="phone" src="assets/phone1.png" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="screens" id="telas">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">01 — Telas</div>
+      <div>
+        <h2 class="serif">Pouca coisa na tela.<br>Tudo onde o dedo espera.</h2>
+        <p>Visor em tela cheia, ícones finos e menus que só aparecem quando você pede. A régua de exposição fica logo acima do disparador; a lente, num toque sobre a distância focal.</p>
+      </div>
+    </div>
+    <div class="phones">
+      <figure><img src="assets/phone1.png" alt="Tela de foto com o carrossel de looks" loading="lazy">
+        <figcaption><span class="n">01</span><div><b>Foto</b><span>O look escolhido já aparece no visor, com prévia em miniatura de cada filme.</span></div></figcaption></figure>
+      <figure><img src="assets/phone2.png" alt="Tela de vídeo gravando" loading="lazy">
+        <figcaption><span class="n">02</span><div><b>Vídeo</b><span>Gravação com perfil Log, medidor de áudio e assistentes de foco e exposição.</span></div></figcaption></figure>
+      <figure><img src="assets/phone3.png" alt="Painel de controles manuais" loading="lazy">
+        <figcaption><span class="n">03</span><div><b>Pro</b><span>ISO, obturador, foco e balanço de branco na mão, sem sair do enquadramento.</span></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="looks">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">02 — Looks</div>
+      <div>
+        <h2 class="serif">Setenta e cinco filmes<br>no bolso.</h2>
+        <p>Cada look vira uma LUT 3D calculada no aparelho e é usado igual no visor e na foto salva. A intensidade é ajustável, e você pode importar os seus próprios arquivos .cube.</p>
+      </div>
+    </div>
+    <div class="catalog">
+      <div class="cat"><h3>Clássicos alemães <span>06</span></h3><p>Autêntico, Vibrante, Clássico, Mono, Mono HC, Mono Suave</p></div>
+      <div class="cat"><h3>Simulações japonesas <span>20</span></h3><p>Padrão, Vivo, Suave, Chrome, Neg Clássico, Nostálgico, Pro Neg Std, Pro Neg Hi, Eterna, Bleach, Real, Acros, Acros +Ye, Acros +R, Acros +G, Monocromo, Mono +Ye, Mono +R, Mono +G, Sépia</p></div>
+      <div class="cat"><h3>Emulsões japonesas <span>12</span></h3><p>Superia 400, X-Tra 400, C200, Pro 400H, Pro 160NS, Velvia 50, Velvia 100, Provia 100F, Natura 1600, Neopan Acros, Neopan 400, Instax</p></div>
+      <div class="cat"><h3>Negativo e cromo americanos <span>19</span></h3><p>Portra 160, Portra 400, Portra 400VC, Portra 400NC, Portra 800, Ektar 100, Gold 200, Ultramax 400, ColorPlus 200, Kodak 200, Pro Image 100, Max 400, Ektachrome E100, Elite Chrome, Kodachrome 25, 64 e 200, Aerochrome, FunSaver</p></div>
+      <div class="cat"><h3>Preto e branco · cinema <span>11</span></h3><p>Tri-X 400, T-Max 100, T-Max 400, T-Max P3200, Plus-X 125, BW400CN, Double-X, Vision3 50D, 250D, 200T e 500T</p></div>
+      <div class="cat"><h3>Cine e experimentais <span>07</span></h3><p>Natural, Teal &amp; Orange, Noite 800T, Pastel, Expirado, Descartável, Mono Quente</p></div>
+    </div>
+    <p class="fineprint">Os looks são aproximações feitas à mão, inspiradas nos perfis e filmes citados. O NoidCamV3 não tem vínculo com Leica, Fujifilm ou Kodak; os nomes servem só para indicar a referência.</p>
+  </div>
+</section>
+
+<section class="video" id="video">
+  <div class="wrap">
+    <img class="phone" src="assets/phone2.png" alt="Gravação de vídeo no NoidCamV3" loading="lazy">
+    <div>
+      <div class="label">03 — Vídeo</div>
+      <h2 class="serif" style="font-size:clamp(36px,4.4vw,58px);line-height:1.02;margin:14px 0 34px">Ferramentas de set,<br>no tamanho do celular.</h2>
+      <div class="feat">
+        <div><b>4K em HEVC</b><span>Até 500 Mb/s, ou H.264 se preferir compatibilidade.</span></div>
+        <div><b>Log e Flat</b><span>Curvas de tom para gradear depois, com a LUT gravada ou só no visor.</span></div>
+        <div><b>Peaking, zebra, falsa cor</b><span>Foco e exposição conferidos na tela, sem marcar o arquivo.</span></div>
+        <div><b>Obturador 180°</b><span>Um toque deixa o movimento com cara de cinema.</span></div>
+        <div><b>Anamórfico</b><span>Visualização desapertada de 1.33x a 2x para lentes acopladas.</span></div>
+        <div><b>RAW CinemaDNG</b><span>Sequência de quadros DNG junto com um MP4 de referência.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ficha" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">04 — Ficha técnica</div>
+      <div><h2 class="serif">O que tem dentro.</h2></div>
+    </div>
+    <table class="spec">
+      <tr><td>Saída de foto</td><td>DNG do sensor + JPEG qualidade 100 com o look aplicado</td></tr>
+      <tr><td>Formatos</td><td>Tela cheia, 9:16 e 3:4, com corte exato do visor · borda branca opcional</td></tr>
+      <tr><td>Looks</td><td>75 embutidos, intensidade de 0 a 100%, importação de LUT .cube</td></tr>
+      <tr><td>Controle manual</td><td>ISO, obturador de 1/8000 s a 30 s, foco, balanço de branco, compensação de exposição</td></tr>
+      <tr><td>Lentes</td><td>Ultra-wide, principal e teles de 3x e 10x, com focal em mm na tela</td></tr>
+      <tr><td>Vídeo</td><td>Até 4K · 24, 25, 30 e 60 fps · alta velocidade com câmera lenta quando o aparelho libera</td></tr>
+      <tr><td>Codecs</td><td>HEVC e H.264, de 20 a 500 Mb/s · áudio AAC 48 kHz estéreo</td></tr>
+      <tr><td>Assistentes</td><td>Grade de terços, focus peaking, zebra, falsa cor, régua de EV</td></tr>
+      <tr><td>Requisitos</td><td>Android 11 ou superior · desenvolvido e testado no Galaxy S23 Ultra</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="dl" id="baixar">
+  <div class="wrap box">
+    <div>
+      <div class="label">05 — Baixar</div>
+      <h2 class="serif" style="margin:14px 0 30px">Leve para o seu<br>Galaxy.</h2>
+      <a class="btn solid" href="https://github.com/drsdionatas/NoidCamV3-vitrine/releases/latest/download/NoidCamV3.apk">Baixar NoidCamV3.apk <small>versão mais recente</small></a>
+      <p class="note">O link sempre aponta para a versão mais nova. O histórico de versões fica na <a href="https://github.com/drsdionatas/NoidCamV3-vitrine/releases">página de releases</a>.</p>
+    </div>
+    <ol class="steps">
+      <li><div><b>Baixe o arquivo</b> pelo navegador do celular.</div></li>
+      <li><div>Toque em <b>NoidCamV3.apk</b> nos downloads. Se o Android pedir, permita instalar apps <b>desta fonte</b>.</div></li>
+      <li><div>Abra o app e permita <b>câmera</b> e <b>microfone</b>. As fotos ficam em <b>DCIM/NoidCamV3</b>.</div></li>
+      <li><div>Para atualizar, <b>desinstale a versão anterior</b> antes de instalar a nova.</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NoidCamV3 · por <a href="https://instagram.com/drsdionatas">@drsdionatas</a></span>
+    <span>Fotos de exemplo do autor, Maringá — PR</span>
+  </div>
+</footer>
+
+</body>
+</html>
