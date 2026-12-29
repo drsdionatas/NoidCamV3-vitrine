@@ -112,6 +112,30 @@
   .steps b { color: #fff; font-weight: 600; }
   .note { margin-top: 22px; font-size: 14px; color: var(--muted); }
 
+  .gestures { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .gestures div { padding: 18px 18px 0 0; }
+  .gestures div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+  .gestures b { display: block; font-stretch: 85%; font-weight: 600; font-size: 16px; }
+  .gestures span { color: var(--muted); font-size: 14.5px; }
+  .vphones { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+  .vphones img { width: 100%; max-width: 300px; margin: 0 auto; }
+  .vcap { text-align: center; margin-top: 10px; }
+  .log { border-top: 1px solid #3a3a3f; }
+  .log li { list-style: none; display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .log .v { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--gold); padding-top: 3px; }
+  .log b { font-stretch: 85%; font-weight: 600; font-size: 18px; display: block; }
+  .log span { color: #a8a6a1; font-size: 15.5px; }
+  .compat td:nth-child(2) { width: 170px; }
+  .ok { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .ok.g { background: #1d3a22; color: #8fe09b; } .ok.y { background: #3a321a; color: #f2cf6b; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  details:first-of-type { border-top: 1px solid #3a3a3f; }
+  summary { cursor: pointer; list-style: none; font-stretch: 85%; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: "JetBrains Mono", monospace; color: var(--gold); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin-top: 10px; color: #b2b0ab; max-width: 820px; }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
@@ -131,6 +155,12 @@
     .feat { grid-template-columns: 1fr; }
     .feat div:nth-child(even) { padding-left: 0; border-left: 0; }
     .spec td:first-child { width: 130px; }
+    .gestures { grid-template-columns: 1fr 1fr; }
+    .gestures div + div { padding-left: 0; border-left: 0; }
+    .gestures div { padding: 16px 12px 0 0; }
+    .vgrid { grid-template-columns: 1fr; gap: 36px; }
+    .log li { grid-template-columns: 1fr; gap: 4px; }
+    .compat td:nth-child(2) { width: auto; }
     section { padding: 72px 0; }
   }
 </style>
@@ -144,6 +174,8 @@
       <li><a href="#telas">Telas</a></li>
       <li><a href="#looks">Looks</a></li>
       <li><a href="#video">Vídeo</a></li>
+      <li><a href="#novidades">Novidades</a></li>
+      <li><a href="#compat">Compatibilidade</a></li>
       <li><a href="#ficha">Ficha técnica</a></li>
     </ul>
     <a class="btn solid" href="download/NoidCamV3.apk" download="NoidCamV3.apk">Baixar APK</a>
@@ -155,12 +187,12 @@
     <div>
       <div class="label">Câmera para Android · versão 3</div>
       <h1 class="serif">Fotografe como quem carrega <em>um rolo de filme.</em></h1>
-      <p class="lead">Mais de setenta looks inspirados em filmes clássicos, aplicados ao vivo no visor. RAW de verdade, controle manual e vídeo em 4K com Log, num app que fica fora do seu caminho.</p>
+      <p class="lead">Setenta e cinco looks inspirados em filmes clássicos, aplicados ao vivo no visor. RAW de verdade, controle manual e um modo de vídeo com Log, LUT, peaking e câmera lenta, num app que fica fora do seu caminho.</p>
       <div class="ctas">
         <a class="btn solid" href="download/NoidCamV3.apk" download="NoidCamV3.apk">Baixar NoidCamV3.apk <small>~5 MB</small></a>
         <a class="btn ghost" href="#ficha">Ficha técnica</a>
       </div>
-      <p class="meta label" style="margin-top:22px">Grátis · Android 9 ou superior · feito no Galaxy S23 Ultra</p>
+      <p class="meta label" style="margin-top:22px">Grátis · sem anúncios · Android 9 ou superior · build 20</p>
     </div>
     <div class="stage" aria-hidden="true">
       <img class="print" src="assets/print-lightning.jpg" alt="">
@@ -187,6 +219,12 @@
       <figure><img src="assets/phone3.png" alt="Painel de controles manuais" loading="lazy">
         <figcaption><span class="n">03</span><div><b>Pro</b><span>ISO, obturador, foco e balanço de branco na mão, sem sair do enquadramento.</span></div></figcaption></figure>
     </div>
+    <div class="gestures">
+      <div><b>Deslize no visor</b><span>troca de look sem tirar o olho da cena.</span></div>
+      <div><b>Toque no look ativo</b><span>abre a intensidade, de 0 a 100%.</span></div>
+      <div><b>Arraste a régua</b><span>compensa a exposição em passos de 1/3; toque duplo zera.</span></div>
+      <div><b>Toque na focal</b><span>mostra as lentes; toque duplo no visor alterna 1x e 3x.</span></div>
+    </div>
   </div>
 </section>
 
@@ -211,28 +249,75 @@
   </div>
 </section>
 
-<section class="video" id="video">
+<section id="video" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <img class="phone" src="assets/phone2.png" alt="Gravação de vídeo no NoidCamV3" loading="lazy">
-    <div>
+    <div class="head">
       <div class="label">03 — Vídeo</div>
-      <h2 class="serif" style="font-size:clamp(36px,4.4vw,58px);line-height:1.02;margin:14px 0 34px">Ferramentas de set,<br>no tamanho do celular.</h2>
-      <div class="feat">
-        <div><b>4K em HEVC</b><span>Até 500 Mb/s, ou H.264 se preferir compatibilidade.</span></div>
-        <div><b>Log e Flat</b><span>Curvas de tom para gradear depois, com a LUT gravada ou só no visor.</span></div>
-        <div><b>Peaking, zebra, falsa cor</b><span>Foco e exposição conferidos na tela, sem marcar o arquivo.</span></div>
-        <div><b>Obturador 180°</b><span>Um toque deixa o movimento com cara de cinema.</span></div>
-        <div><b>Anamórfico</b><span>Visualização desapertada de 1.33x a 2x para lentes acopladas.</span></div>
-        <div><b>RAW CinemaDNG</b><span>Sequência de quadros DNG junto com um MP4 de referência.</span></div>
+      <div>
+        <h2 class="serif">Ferramentas de set,<br>no tamanho do celular.</h2>
+        <p>Toque em <b>Modo → Vídeo</b> e o disparador vira gravação. Formato, perfil de cor, áudio, estabilização e os assistentes que ajudam a acertar foco e exposição ficam a um toque.</p>
       </div>
     </div>
+    <div class="vgrid">
+      <div class="vphones">
+        <figure><img src="assets/phone2.png" alt="Gravando com perfil Log" loading="lazy"><figcaption class="label vcap">Gravando · Log · zebra</figcaption></figure>
+        <figure><img src="assets/phone4.png" alt="Painel de ajustes de vídeo" loading="lazy"><figcaption class="label vcap">Painel de vídeo</figcaption></figure>
+      </div>
+      <div class="feat">
+        <div><b>Até 4K, de 24 a 60 fps</b><span>4K, 1440p, 1080p ou 720p. O app testa o que o aparelho libera e mostra os fps reais no topo.</span></div>
+        <div><b>120 fps e câmera lenta</b><span>Modo de alta velocidade quando o fabricante permite, com opção de tocar 4x mais devagar.</span></div>
+        <div><b>HEVC ou H.264</b><span>De 20 a 500 Mb/s, para guardar detalhe ou economizar espaço.</span></div>
+        <div><b>Perfis Log e Flat</b><span>Curvas de tom que preservam sombras e altas luzes para gradear depois.</span></div>
+        <div><b>Look gravado ou só no visor</b><span>Grave com o filme escolhido ou limpo, usando o look apenas como referência.</span></div>
+        <div><b>Áudio com medidor</b><span>AAC 48 kHz estéreo, com microfone da câmera, comum ou sem processamento.</span></div>
+        <div><b>Peaking, zebra, falsa cor</b><span>Foco e exposição conferidos na tela, sem marcar o arquivo.</span></div>
+        <div><b>Obturador 180°</b><span>Um toque ajusta 1/(2×fps) para o movimento natural de cinema.</span></div>
+        <div><b>Estabilização e textura</b><span>Óptica, óptica + digital, redução de ruído e nitidez ajustáveis.</span></div>
+        <div><b>Anamórfico e RAW</b><span>Visor desapertado de 1.33x a 2x e sequência CinemaDNG com MP4 de referência.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="novidades" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">04 — Novidades</div>
+      <div><h2 class="serif">O que mudou<br>nas últimas versões.</h2></div>
+    </div>
+    <ul class="log">
+      <li><span class="v">build 20</span><div><b>Funciona no Galaxy Note 9 e outros com Android 9</b><span>Salvamento compatível com versões antigas, permissões ajustadas e vídeo começando em 1080p nos aparelhos mais modestos.</span></div></li>
+      <li><span class="v">build 18</span><div><b>Resolução real na tela</b><span>O topo mostra os megapixels que o aparelho entrega, e o botão MAX explica o que está liberado em cada celular.</span></div></li>
+      <li><span class="v">build 17</span><div><b>Interface nova</b><span>Ícones de traço fino, textos com sombra, carrossel de looks com miniaturas, régua de EV, focal tocável e menu de modo com grade e peaking.</span></div></li>
+      <li><span class="v">build 14</span><div><b>Lente real e duração certa</b><span>O app indica qual lente física está em uso, e os vídeos passaram a sair com a duração correta.</span></div></li>
+      <li><span class="v">build 9 – 12</span><div><b>Modo vídeo</b><span>4K, Log/Flat, LUT na gravação, áudio, peaking, zebra, falsa cor, anamórfico, RAW CinemaDNG, 60 e 120 fps.</span></div></li>
+      <li><span class="v">build 7 – 8</span><div><b>Pronto para o feed</b><span>Borda branca automática, visor em tela cheia com corte exato e disparo silencioso.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="compat" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">05 — Compatibilidade</div>
+      <div>
+        <h2 class="serif">Onde ele roda.</h2>
+        <p>O NoidCamV3 usa o que cada fabricante libera para apps de câmera. Os recursos básicos funcionam em qualquer Android 9 ou superior; modos extremos, como 8K, 4K a 120 fps ou a resolução máxima do sensor, dependem do aparelho.</p>
+      </div>
+    </div>
+    <table class="spec compat">
+      <tr><td>Galaxy S23 Ultra</td><td><span class="ok g">Testado</span></td><td>Aparelho de desenvolvimento. Ultra-wide, principal e tele, RAW, vídeo 4K com Log.</td></tr>
+      <tr><td>RedMagic 10S Pro</td><td><span class="ok g">Testado</span></td><td>Visor, looks e RAW funcionando; o modo MAX segue o que o fabricante libera.</td></tr>
+      <tr><td>Galaxy Note 9</td><td><span class="ok y">Suportado</span></td><td>Android 9 ou 10. Principal e tele de 2x; vídeo começa em 1080p.</td></tr>
+      <tr><td>Outros Android 9+</td><td><span class="ok y">Suportado</span></td><td>Looks, foto, RAW e vídeo, conforme a câmera de cada aparelho.</td></tr>
+    </table>
   </div>
 </section>
 
 <section id="ficha" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="head">
-      <div class="label">04 — Ficha técnica</div>
+      <div class="label">06 — Ficha técnica</div>
       <div><h2 class="serif">O que tem dentro.</h2></div>
     </div>
     <table class="spec">
@@ -241,10 +326,13 @@
       <tr><td>Looks</td><td>75 embutidos, intensidade de 0 a 100%, importação de LUT .cube</td></tr>
       <tr><td>Controle manual</td><td>ISO, obturador de 1/8000 s a 30 s, foco, balanço de branco, compensação de exposição</td></tr>
       <tr><td>Lentes</td><td>Ultra-wide, principal e teles de 3x e 10x, com focal em mm na tela</td></tr>
-      <tr><td>Vídeo</td><td>Até 4K · 24, 25, 30 e 60 fps · alta velocidade com câmera lenta quando o aparelho libera</td></tr>
+      <tr><td>Vídeo</td><td>Até 4K · 24, 25, 30 e 60 fps · 120 fps e câmera lenta quando o aparelho libera</td></tr>
+      <tr><td>Perfis e cor</td><td>Normal, Flat e Log · look gravado ou só no visor · RAW CinemaDNG</td></tr>
+      <tr><td>Estabilização</td><td>Desligada, óptica ou óptica + digital · redução de ruído e nitidez ajustáveis</td></tr>
       <tr><td>Codecs</td><td>HEVC e H.264, de 20 a 500 Mb/s · áudio AAC 48 kHz estéreo</td></tr>
-      <tr><td>Assistentes</td><td>Grade de terços, focus peaking, zebra, falsa cor, régua de EV</td></tr>
-      <tr><td>Requisitos</td><td>Android 9 ou superior · desenvolvido e testado no Galaxy S23 Ultra</td></tr>
+      <tr><td>Assistentes</td><td>Grade de terços, focus peaking, zebra, falsa cor, régua de EV, visor anamórfico</td></tr>
+      <tr><td>Privacidade</td><td>Sem internet, sem anúncios, sem conta · tudo fica no aparelho</td></tr>
+      <tr><td>Requisitos</td><td>Android 9 ou superior · desenvolvido no Galaxy S23 Ultra</td></tr>
     </table>
   </div>
 </section>
@@ -252,7 +340,7 @@
 <section class="dl" id="baixar">
   <div class="wrap box">
     <div>
-      <div class="label">05 — Baixar</div>
+      <div class="label">07 — Baixar</div>
       <h2 class="serif" style="margin:14px 0 30px">Leve para o seu<br>Galaxy.</h2>
       <a class="btn solid" href="download/NoidCamV3.apk" download="NoidCamV3.apk">Baixar NoidCamV3.apk <small>versão mais recente</small></a>
       <p class="note">O link sempre aponta para a versão mais nova. SHA-256: <code style="font-family:JetBrains Mono,monospace;font-size:11px;word-break:break-all">2789f282378879f3c5e595ea51ede9395fc2228e01c022e1292edd56694a8886</code></p>
@@ -263,6 +351,21 @@
       <li><div>Abra o app e permita <b>câmera</b> e <b>microfone</b>. As fotos ficam em <b>DCIM/NoidCamV3</b>.</div></li>
       <li><div>Para atualizar, <b>desinstale a versão anterior</b> antes de instalar a nova.</div></li>
     </ol>
+  </div>
+</section>
+
+<section id="faq" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">08 — Perguntas</div>
+      <div><h2 class="serif">Antes de instalar.</h2></div>
+    </div>
+    <details><summary>Apareceu "problema ao analisar o pacote".</summary><p>O Android do aparelho é mais antigo que o mínimo (Android 9), ou o arquivo chegou incompleto. Confira a versão em Configurações → Sobre o telefone e baixe o APK direto desta página, em vez de um arquivo encaminhado várias vezes.</p></details>
+    <details><summary>Como atualizo para uma versão nova?</summary><p>Desinstale a versão anterior e instale a nova. As fotos e vídeos já salvos continuam na galeria.</p></details>
+    <details><summary>Onde ficam as fotos e os vídeos?</summary><p>Na pasta DCIM/NoidCamV3, que aparece na Galeria. O RAW em vídeo cria uma pasta RAW_data_hora com os quadros DNG.</p></details>
+    <details><summary>Por que não aparece 8K ou 4K a 120 fps?</summary><p>Esses modos dependem do que o fabricante libera para apps de terceiros. O app testa o que existe no seu aparelho e mostra, no fim do painel de vídeo, um diagnóstico do que está disponível.</p></details>
+    <details><summary>O app usa internet ou coleta dados?</summary><p>Não. O NoidCamV3 não pede permissão de internet, não tem anúncios e não precisa de conta. Ele pede só câmera, microfone para o vídeo e, no Android 9, armazenamento.</p></details>
+    <details><summary>Os looks são oficiais das marcas?</summary><p>Não. São aproximações feitas à mão, inspiradas em perfis e filmes conhecidos, sem vínculo com Leica, Fujifilm ou Kodak.</p></details>
   </div>
 </section>
 
